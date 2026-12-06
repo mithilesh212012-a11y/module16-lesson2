@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Little Bean Cafe</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    text-align: center;
+    margin: 0;
+    transition: 0.3s;
+}
+
+.topnav {
+    background: #333;
+    padding: 15px;
+}
+
+.topnav a {
+    color: white;
+    text-decoration: none;
+    margin: 15px;
+}
+
+section {
+    padding: 20px;
+}
+
+.slider img {
+    width: 300px;
+    height: 250px;
+    border-radius: 10px;
+}
+
+.menu-card {
+    display: inline-block;
+    margin: 15px;
+    padding: 15px;
+    border: 2px solid #ddd;
+    border-radius: 10px;
+}
+
+.menu-card img {
+    width: 200px;
+    height: 150px;
+}
+
+.price {
+    font-size: 20px;
+    color: green;
+}
+
+button {
+    padding: 10px 15px;
+    margin: 5px;
+    cursor: pointer;
+}
+
+.dark-mode {
+    background-color: #121212;
+    color: white;
+}
+
+.dark-mode .menu-card {
+    background-color: #333;
+    border-color: white;
+}
+</style>
+</head>
+
+<body>
+
+<div class="topnav">
+    <a href="#home">Home</a>
+    <a href="#menu">Menu</a>
+    <a href="#about">About</a>
+</div>
+
+<section id="home">
+    <h1>☕ Little Bean Cafe</h1>
+    <p>Welcome to our cafe!</p>
+
+    <div class="slider">
+        <img id="slide" src="homemade-cherry-ice-cream_large.jpg">
+    </div>
+
+    <br>
+
+    <button onclick="toggleNightMode()">
+        🌙 Night Mode
+    </button>
+
+    <button onclick="location.href='#menu'">
+        Next Page
+    </button>
+</section>
+
+<section id="menu">
+
+    <h1>Our Menu</h1>
+
+    <button onclick="filterMenu('all')">All</button>
+    <button onclick="filterMenu('coffee')">Coffee</button>
+    <button onclick="filterMenu('icecream')">Ice Cream</button>
+
+    <br><br>
+
+    <div class="menu-card icecream">
+        <h2 onclick="showItem('Ice Cream - ₹50')">
+            🍨 Ice Cream
+        </h2>
+
+        <img src="homemade-cherry-ice-cream_large.jpg"
+             alt="Ice Cream">
+
+        <p class="price">₹50</p>
+    </div>
+
+    <div class="menu-card coffee">
+        <h2 onclick="showItem('Coffee - ₹30')">
+            ☕ Coffee
+        </h2>
+
+        <img src="art-bread-breakfast-1170659.jpg"
+             alt="Coffee">
+
+        <p class="price">₹30</p>
+    </div>
+
+</section>
+
+<section id="about">
+    <h1>About Us</h1>
+    <p>
+        Little Bean Cafe serves fresh coffee
+        and delicious desserts.
+    </p>
+</section>
+
+<script>
+
+const images = [
+    "homemade-cherry-ice-cream_large.jpg",
+    "art-bread-breakfast-1170659.jpg",
+    "homemade-cherry-ice-cream_large.jpg"
+];
+
+let index = 0;
+
+function autoSlide() {
+    index++;
+
+    if(index >= images.length) {
+        index = 0;
+    }
+
+    document.getElementById("slide").src =
+    images[index];
+}
+
+setInterval(autoSlide, 3000);
+
+function toggleNightMode() {
+    document.body.classList.toggle("dark-mode");
+}
+
+function showItem(message) {
+    alert(message);
+}
+
+function filterMenu(category) {
+
+    let items =
+    document.querySelectorAll(".menu-card");
+
+    items.forEach(function(item){
+
+        if(category === "all" ||
+           item.classList.contains(category)) {
+
+            item.style.display = "inline-block";
+        }
+
+        else {
+            item.style.display = "none";
+        }
+    });
+}
+
+</script>
+
+</body>
+</html>

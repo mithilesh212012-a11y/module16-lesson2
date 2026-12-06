@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Little Bean Cafe Order Form</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background-color: #f4f4f4;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            width: 400px;
+            margin: auto;
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        input, select {
+            width: 90%;
+            padding: 10px;
+            margin: 10px;
+        }
+
+        button {
+            padding: 10px 20px;
+            background: brown;
+            color: white;
+            border: none;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+
+        #output {
+            margin-top: 20px;
+            font-size: 18px;
+            color: green;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>☕ Little Bean Cafe</h1>
+
+        <h2 id="greeting">Welcome!</h2>
+
+        <input type="text" id="name" placeholder="Enter Your Name">
+
+        <br>
+
+        <select id="item">
+            <option>Coffee</option>
+            <option>Ice Cream</option>
+            <option>Tea</option>
+            <option>Cake</option>
+        </select>
+
+        <br>
+
+        <input type="number"
+               id="quantity"
+               placeholder="Quantity">
+
+        <br>
+
+        <button onclick="placeOrder()">
+            Place Order
+        </button>
+
+        <div id="output"></div>
+
+    </div>
+
+    <script>
+
+        function placeOrder() {
+
+            let name =
+            document.getElementById("name").value;
+
+            let item =
+            document.getElementById("item").value;
+
+            let quantity =
+            document.getElementById("quantity").value;
+
+            document.getElementById("greeting")
+            .innerHTML =
+            "Hello, " + name + "! 👋";
+
+            document.getElementById("output")
+            .innerHTML =
+            "✅ Order Placed!<br>" +
+            "Customer: " + name + "<br>" +
+            "Item: " + item + "<br>" +
+            "Quantity: " + quantity;
+        }
+
+    </script>
+
+</body>
+</html>

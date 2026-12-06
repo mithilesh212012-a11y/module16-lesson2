@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Counter App - Stopwatch</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin-top: 100px;
+            background-color: #f4f4f4;
+        }
+
+        h1 {
+            color: #333;
+        }
+
+        #display {
+            font-size: 60px;
+            font-weight: bold;
+            margin: 30px;
+        }
+
+        button {
+            padding: 12px 20px;
+            margin: 5px;
+            font-size: 18px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .start {
+            background-color: green;
+            color: white;
+        }
+
+        .stop {
+            background-color: red;
+            color: white;
+        }
+
+        .reset {
+            background-color: blue;
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>⏱ Stopwatch Using JavaScript</h1>
+
+    <div id="display">0</div>
+
+    <button class="start" onclick="startTimer()">Start</button>
+    <button class="stop" onclick="stopTimer()">Stop</button>
+    <button class="reset" onclick="resetTimer()">Reset</button>
+
+    <script>
+        let count = 0;
+        let timer = null;
+
+        function startTimer() {
+
+            if (timer === null) {
+
+                timer = setInterval(function () {
+
+                    count++;
+
+                    document.getElementById("display").innerHTML = count;
+
+                }, 1000);
+
+            }
+
+        }
+
+        function stopTimer() {
+
+            clearInterval(timer);
+
+            timer = null;
+
+        }
+
+        function resetTimer() {
+
+            clearInterval(timer);
+
+            timer = null;
+
+            count = 0;
+
+            document.getElementById("display").innerHTML = count;
+
+        }
+    </script>
+
+</body>
+</html>
